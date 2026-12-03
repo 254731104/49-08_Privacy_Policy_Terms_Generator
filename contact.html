@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script data-lg-theme>(function(){try{var d=localStorage.getItem('dark')==='true'||localStorage.getItem('theme')==='dark';document.documentElement.classList.toggle('dark',d);}catch(e){}})();</script>
+    <title>Contact Us — Privacy Policy & Terms Generator</title>
+    <meta name="description" content="Get in touch with us. We'd love to hear your feedback, suggestions, or answer any questions.">
+    <link rel="canonical" href="https://privacy-policy-generator-tool.com/contact.html">
+    <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>tailwind.config={darkMode:"class"};</script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        :root { --color-primary: #1e3a5f; --color-secondary: #3b82f6; }
+        .dark body { background: #0f172a; color: #e2e8f0; }
+        .dark .card { background: #1e293b; border-color: #334155; }
+        .dark input, .dark textarea, .dark select { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+        .dark .header-bg { background: rgba(15,23,42,0.95); border-bottom: 1px solid #334155; }
+        .dark header nav a { color: #cbd5e1; }
+        .dark header nav a:hover { color: #93c5fd; }
+        .dark footer { background: #0f172a; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-slate-100">
+
+<header class="header-bg sticky top-0 z-50 backdrop-blur-md border-b border-gray-200 dark:border-slate-700">
+    <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2"><i data-lucide="shield-check" class="text-blue-600"></i><span class="font-bold text-lg">Privacy Policy Generator</span></a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="index.html">Generator</a><a href="about.html">About</a><a href="contact.html" class="text-blue-600 font-medium">Contact</a><a href="faq.html">FAQ</a><a href="blog/index.html">Blog</a>
+            <button id="darkToggle" class="flex items-center gap-1" aria-label="Toggle dark mode"><i data-lucide="moon" class="w-5 h-5"></i></button>
+        </div>
+        <button id="mobileMenuBtn" class="md:hidden" aria-label="Menu"><i data-lucide="menu" class="w-6 h-6"></i></button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden px-4 pb-4 gap-3 flex flex-col"></div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold mb-4 text-center">Contact Us</h1>
+    <p class="text-gray-600 dark:text-gray-400 text-center mb-12">Have a question, suggestion, or found a bug? We'd love to hear from you.</p>
+
+    <div class="card bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-8 border border-gray-200 dark:border-slate-700">
+        <form id="contactForm" class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div><label class="block text-sm font-medium mb-2">Your Name *</label><input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                <div><label class="block text-sm font-medium mb-2">Email Address *</label><input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"></div>
+            </div>
+            <div><label class="block text-sm font-medium mb-2">Subject *</label><select required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none"><option value="">Select a topic</option><option>General Inquiry</option><option>Bug Report</option><option>Feature Request</option><option>Legal Question</option><option>Partnership</option><option>Other</option></select></div>
+            <div><label class="block text-sm font-medium mb-2">Message *</label><textarea rows="6" required placeholder="Tell us what's on your mind..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none resize-none"></textarea></div>
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2"><i data-lucide="send" class="w-5 h-5"></i>Send Message</button>
+        </form>
+        <div id="formSuccess" class="hidden mt-4 p-4 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-xl text-center">
+            <i data-lucide="check-circle" class="w-6 h-6 inline-block mr-2"></i>Thank you! Your message has been received.
+        </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="card bg-white dark:bg-slate-800 rounded-xl p-6 text-center border border-gray-200 dark:border-slate-700">
+            <i data-lucide="mail" class="w-8 h-8 mx-auto mb-2 text-blue-600"></i>
+            <h3 class="font-semibold">Email</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">contact@privacy-policy-generator.com</p>
+        </div>
+        <div class="card bg-white dark:bg-slate-800 rounded-xl p-6 text-center border border-gray-200 dark:border-slate-700">
+            <i data-lucide="clock" class="w-8 h-8 mx-auto mb-2 text-blue-600"></i>
+            <h3 class="font-semibold">Response Time</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Within 24–48 hours</p>
+        </div>
+        <div class="card bg-white dark:bg-slate-800 rounded-xl p-6 text-center border border-gray-200 dark:border-slate-700">
+            <i data-lucide="globe" class="w-8 h-8 mx-auto mb-2 text-blue-600"></i>
+            <h3 class="font-semibold">Languages</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">English</p>
+        </div>
+    </div>
+</main>
+
+<footer class="border-t border-gray-200 dark:border-slate-700 mt-16 py-10 text-center text-sm text-gray-500">
+    <p>&copy; 2026 Privacy Policy Generator. All rights reserved.</p>
+</footer>
+
+<script>
+const t = document.getElementById('darkToggle'), icon = t.querySelector('i');
+if (localStorage.theme === 'dark') { document.documentElement.classList.add('dark'); icon.setAttribute('data-lucide','sun'); }
+t.addEventListener('click', () => { document.documentElement.classList.toggle('dark'); localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light'; icon.setAttribute('data-lucide', document.documentElement.classList.contains('dark') ? 'sun' : 'moon'); window.lucide && lucide.createIcons(); });
+const m = document.getElementById('mobileMenuBtn'), mm = document.getElementById('mobileMenu');
+m.addEventListener('click', () => mm.classList.toggle('hidden'));
+document.getElementById('contactForm').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('contactForm').classList.add('hidden'); document.getElementById('formSuccess').classList.remove('hidden'); window.lucide && lucide.createIcons(); });
+window.lucide && lucide.createIcons();
+</script>
+<script data-lg-common>
+(function(){
+ function icons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
+ var toggle=function(){var r=document.documentElement,d=!r.classList.contains('dark');r.classList.toggle('dark',d);try{localStorage.setItem('dark',d);localStorage.setItem('theme',d?'dark':'light');}catch(e){}var ic=document.getElementById('darkIcon');if(ic)ic.setAttribute('data-lucide',d?'sun':'moon');icons();};
+ window.toggleDark=toggle;window.toggleTheme=toggle;
+ document.querySelectorAll('button[onclick*="toggleDark"],button[onclick*="toggleTheme"]').forEach(function(b){b.setAttribute('aria-label','Toggle color theme');});
+ document.querySelectorAll('nav, nav div').forEach(function(nav){var c=nav.className||'';if(c.indexOf('hidden')<0||c.indexOf('md:flex')<0||nav.dataset.lgNav)return;nav.dataset.lgNav='1';var bar=document.createElement('div');bar.className='md:hidden flex gap-5 overflow-x-auto px-4 py-2 text-sm border-t border-gray-200';bar.setAttribute('aria-label','Mobile navigation');nav.querySelectorAll('a').forEach(function(a){bar.appendChild(a.cloneNode(true));});if(bar.children.length)nav.parentNode.insertBefore(bar,nav.nextSibling);});
+ document.querySelectorAll('footer').forEach(function(f){if(f.querySelector('[data-lg-footer]'))return;var base=location.pathname.indexOf('/blog/')>=0?'../':'./';var want=[['Home',base+'index.html'],['About',base+'about.html'],['Contact',base+'contact.html'],['Privacy',base+'privacy.html'],['Terms',base+'terms.html'],['Blog',base+'blog/index.html']];var miss=want.filter(function(x){return !f.querySelector('a[href="'+x[1]+'"]');});if(!miss.length)return;var p=document.createElement('p');p.setAttribute('data-lg-footer','1');p.className='mt-2 flex flex-wrap justify-center gap-x-4';miss.forEach(function(x,i){var a=document.createElement('a');a.href=x[1];a.textContent=x[0];a.className='hover:text-blue-600';if(i)p.appendChild(document.createTextNode(' / '));p.appendChild(a);});f.appendChild(p);});
+ icons();
+})();
+</script>
+</body>
+</html>

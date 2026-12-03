@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4777085562103932" crossorigin="anonymous"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script data-lg-theme>(function(){try{var d=localStorage.getItem('dark')==='true'||localStorage.getItem('theme')==='dark';document.documentElement.classList.toggle('dark',d);}catch(e){}})();</script>
+  <title>Free Privacy Policy Generator - Terms &amp; More</title>
+  <link rel="canonical" href="https://privacy-policy-generator-tool.com">
+  <meta name="description" content="Answer a short questionnaire to draft a Privacy Policy, Terms, Cookie Policy, Refund Policy or Disclaimer. GDPR, CCPA and CalOPPA sections. Free, no signup.">
+  <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>tailwind.config={darkMode:"class"};</script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 100%); }
+    .step-indicator { transition: all 0.3s ease; }
+    .progress-bar-animated { animation: progress 3s ease-in-out forwards; }
+    @keyframes progress { from { width: 0%; } to { width: 100%; } }
+    .fade-in { animation: fadeIn 0.5s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .dark .card { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    .dark .input-field { background: #334155; border-color: #475569; color: #f1f5f9; }
+    .dark .nav-link:hover, .dark .nav-link.active { color: #3b82f6; }
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .accordion-content.open { max-height: 500px; }
+  </style>
+
+  <meta property="og:title" content="Free Privacy Policy &amp; Terms Generator">
+  <meta property="og:description" content="Generate a Privacy Policy, Terms, Cookie Policy, Refund Policy or Disclaimer from a short questionnaire. Free, no signup.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&h=630&fit=crop">
+  <meta property="og:url" content="https://privacy-policy-generator-tool.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Privacy Policy &amp; Terms Generator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Privacy Policy &amp; Terms Generator">
+  <meta name="twitter:description" content="Answer a few questions and get a structured legal document draft. Free, no signup.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&h=600&fit=crop">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Header -->
+  <header id="header" class="gradient-bg text-white sticky top-0 z-50 shadow-md">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold flex items-center gap-2">
+        <i data-lucide="shield-check" class="w-6 h-6"></i>
+        Privacy Policy Generator
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="./about.html" class="nav-link text-sm hover:text-blue-200 transition">About</a>
+        <a href="./contact.html" class="nav-link text-sm hover:text-blue-200 transition">Contact</a>
+        <a href="./faq.html" class="nav-link text-sm hover:text-blue-200 transition">FAQ</a>
+        <a href="./blog/index.html" class="nav-link text-sm hover:text-blue-200 transition">Blog</a>
+        <button id="darkToggle" onclick="toggleDark()" class="ml-4 p-2 rounded-lg hover:bg-white/10 transition">
+          <i data-lucide="moon" id="darkIcon" class="w-4 h-4"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="gradient-bg text-white py-12">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-3xl md:text-4xl font-bold mb-4">Privacy Policy &amp; Terms Generator</h1>
+      <p class="text-lg text-blue-100 max-w-2xl mx-auto">Create compliant legal documents for your website in minutes. GDPR, CCPA, and CalOPPA ready. No signup required.</p>
+    </div>
+  </section>
+
+  <!-- Main Tool -->
+  <main class="container mx-auto px-4 py-12 max-w-4xl">
+    <div id="wizardCard" class="card bg-white rounded-xl shadow-lg border border-gray-200 p-8">
+      <!-- Steps Navigation -->
+      <div class="flex items-center justify-center mb-8">
+        <div id="step1Ind" class="step-indicator flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full gradient-bg text-white flex items-center justify-center font-bold">1</span>
+          <span class="text-sm font-medium hidden sm:inline">Document Type</span>
+        </div>
+        <div class="w-16 h-0.5 bg-gray-300 mx-2"></div>
+        <div id="step2Ind" class="step-indicator flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold">2</span>
+          <span class="text-sm font-medium hidden sm:inline">Details</span>
+        </div>
+        <div class="w-16 h-0.5 bg-gray-300 mx-2"></div>
+        <div id="step3Ind" class="step-indicator flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold">3</span>
+          <span class="text-sm font-medium hidden sm:inline">Generate</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Document Type -->
+      <div id="step1" class="fade-in">
+        <h2 class="text-xl font-semibold mb-4 text-center">Choose Document Type</h2>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4" id="typeGrid">
+          <button onclick="selectType(this)" class="doc-type-btn card bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-blue-400 transition cursor-pointer">
+            <i data-lucide="eye" class="w-8 h-8 mx-auto mb-2 text-gray-400"></i>
+            <p class="text-sm font-medium">Privacy Policy</p>
+          </button>
+          <button onclick="selectType(this)" class="doc-type-btn card bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-blue-400 transition cursor-pointer">
+            <i data-lucide="scroll-text" class="w-8 h-8 mx-auto mb-2 text-gray-400"></i>
+            <p class="text-sm font-medium">Terms &amp; Conditions</p>
+          </button>
+          <button onclick="selectType(this)" class="doc-type-btn card bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-blue-400 transition cursor-pointer">
+            <i data-lucide="cookie" class="w-8 h-8 mx-auto mb-2 text-gray-400"></i>
+            <p class="text-sm font-medium">Cookie Policy</p>
+          </button>
+          <button onclick="selectType(this)" class="doc-type-btn card bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-blue-400 transition cursor-pointer">
+            <i data-lucide="credit-card" class="w-8 h-8 mx-auto mb-2 text-gray-400"></i>
+            <p class="text-sm font-medium">Refund Policy</p>
+          </button>
+          <button onclick="selectType(this)" class="doc-type-btn card bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-blue-400 transition cursor-pointer">
+            <i data-lucide="alert-triangle" class="w-8 h-8 mx-auto mb-2 text-gray-400"></i>
+            <p class="text-sm font-medium">Disclaimer</p>
+          </button>
+        </div>
+        <div class="flex justify-end mt-6">
+          <button onclick="goToStep(2)" id="btnNext1" disabled class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition disabled:opacity-40 disabled:cursor-not-allowed">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Questionnaire -->
+      <div id="step2" class="hidden fade-in">
+        <h2 class="text-xl font-semibold mb-4 text-center">Tell Us About Your Website</h2>
+        <div class="space-y-5">
+          <div>
+            <label class="block text-sm font-medium mb-1">Site Name *</label>
+            <input id="siteName" type="text" placeholder="My Awesome Website" class="input-field w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Site URL *</label>
+            <input id="siteUrl" type="url" placeholder="https://www.example.com" class="input-field w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Business Purpose</label>
+            <select id="businessPurpose" class="input-field w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+              <option>eCommerce Store</option>
+              <option>SaaS / Web App</option>
+              <option>Blog / Media</option>
+              <option>Forum / Community</option>
+              <option>Mobile App</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-2">What Data Do You Collect?</label>
+            <div class="space-y-2">
+              <label class="flex items-center gap-3"><input type="checkbox" checked class="w-4 h-4 text-blue-500"><span class="text-sm">Personal Information (name, email, address)</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" checked class="w-4 h-4 text-blue-500"><span class="text-sm">Payment Information</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" class="w-4 h-4 text-blue-500"><span class="text-sm">IP Address &amp; Location Data</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" checked class="w-4 h-4 text-blue-500"><span class="text-sm">Cookies &amp; Analytics Data</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" class="w-4 h-4 text-blue-500"><span class="text-sm">Device &amp; Browser Information</span></label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Third-Party Cookies</label>
+            <div class="flex items-center gap-3">
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="thirdPartyCookies" checked class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-blue-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+                <span class="ml-2 text-sm">Enabled</span>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Target Region</label>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium mb-2">Data You Collect</label>
+              <div class="flex flex-wrap gap-4 text-sm">
+                <label><input type="checkbox" name="dataTypes" value="name" checked class="mr-1"> Names</label>
+                <label><input type="checkbox" name="dataTypes" value="email" checked class="mr-1"> Email addresses</label>
+                <label><input type="checkbox" name="dataTypes" value="payment" class="mr-1"> Payment information</label>
+                <label><input type="checkbox" name="dataTypes" value="location" class="mr-1"> Location data</label>
+              </div>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium mb-2">Contact Email (optional)</label>
+              <input id="contactEmail" type="email" placeholder="privacy@example.com" class="input-field w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+            </div>
+            <select id="targetRegion" class="input-field w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+              <option value="gdpr">European Union (GDPR)</option>
+              <option value="ccpa">California, USA (CCPA)</option>
+              <option value="caloppa">California, USA (CalOPPA)</option>
+              <option value="global">Global Compliance</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-between mt-6">
+          <button onclick="goToStep(1)" class="text-gray-500 hover:text-gray-700 px-6 py-2">Previous</button>
+          <button onclick="goToStep(3)" id="btnNext2" class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Generate -->
+      <div id="step3" class="hidden fade-in text-center">
+        <h2 class="text-xl font-semibold mb-6">Ready to Generate Your Document</h2>
+        <button onclick="generateDocument()" id="genBtn" class="gradient-bg text-white px-8 py-3 rounded-lg text-lg font-medium hover:opacity-90 transition mb-6">
+          Generate Now
+        </button>
+        <p class="text-gray-500 text-sm mb-4">or try with sample data:</p>
+        <button onclick="tryDemo()" class="border-2 border-blue-500 text-blue-500 px-6 py-2 rounded-lg hover:bg-blue-50 transition">Try Demo</button>
+        <!-- Progress Bar -->
+        <div id="progressArea" class="hidden mt-6">
+          <p class="text-sm font-medium mb-2" id="genProgress">Generating your document...</p>
+          <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+            <div id="progressBar" class="progress-bar-animated gradient-bg h-full rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Result -->
+      <div id="step4" class="hidden fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-semibold">Your Legal Document</h2>
+          <div class="flex gap-2">
+            <button onclick="downloadPDF()" class="flex items-center gap-1 bg-indigo-600 text-white rounded-lg px-3 py-1.5 text-sm hover:bg-indigo-700"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF</button>
+            <button onclick="copyToClipboard()" class="flex items-center gap-1 border border-gray-300 rounded-lg px-3 py-1.5 text-sm hover:bg-gray-50 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+            </button>
+            <button onclick="downloadDoc()" class="flex items-center gap-1 bg-blue-500 text-white rounded-lg px-3 py-1.5 text-sm hover:bg-blue-600 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Download HTML
+            </button>
+          </div>
+        </div>
+        <div id="complianceBadges" class="text-xs text-blue-600 mb-2"></div>
+        <div id="docOutput" class="border border-gray-200 rounded-lg p-6 bg-white max-h-[500px] overflow-y-auto prose prose-sm max-w-none"> contenteditable="true" spellcheck="false" aria-label="Editable legal document"
+        </div>
+        <p id="wordCount" class="text-xs text-gray-500 mt-2">0 words</p>
+        <p class="text-xs text-gray-500 mt-2">This is a template draft, not legal advice. Review it with a qualified professional before publishing.</p>
+        <button onclick="resetWizard()" class="mt-6 text-blue-500 hover:text-blue-600 font-medium">Generate Another Document</button>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section class="py-16">
+      <h2 class="text-2xl font-bold text-center mb-10">Why Use Our Privacy Policy Generator?</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="card bg-white rounded-xl p-6 shadow-sm border border-gray-200 text-center">
+          <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="check-circle" class="w-6 h-6 text-blue-500"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Compliance-Ready</h3>
+          <p class="text-sm text-gray-500">Generated documents meet industry standards and legal requirements.</p>
+        </div>
+        <div class="card bg-white rounded-xl p-6 shadow-sm border border-gray-200 text-center">
+          <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="layers" class="w-6 h-6 text-green-500"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Multi-Doc Type</h3>
+          <p class="text-sm text-gray-500">Create Privacy Policies, Terms, Cookie Policies, Refund Policies, and more.</p>
+        </div>
+        <div class="card bg-white rounded-xl p-6 shadow-sm border border-gray-200 text-center">
+          <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="globe" class="w-6 h-6 text-purple-500"></i>
+          </div>
+          <h3 class="font-semibold mb-2">GDPR &amp; CCPA</h3>
+          <p class="text-sm text-gray-500">Fully compliant with EU and US privacy regulations out of the box.</p>
+        </div>
+        <div class="card bg-white rounded-xl p-6 shadow-sm border border-gray-200 text-center">
+          <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="gift" class="w-6 h-6 text-yellow-500"></i>
+          </div>
+          <h3 class="font-semibold mb-2">Free Forever</h3>
+          <p class="text-sm text-gray-500">No signup, no limits, no hidden fees. Completely free to use.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ad Slot -->
+    <div class="bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg py-8 text-center my-10">
+      <p class="text-gray-400 text-sm">Advertisement</p>
+      <!-- Replace with AdSense code -->
+      <!-- <ins class="adsbygoogle" ... ></ins> -->
+    </div>
+
+    <!-- FAQ Accordion -->
+    <section class="py-8">
+      <h2 class="text-2xl font-bold text-center mb-10">Frequently Asked Questions</h2>
+      <div class="space-y-3 max-w-3xl mx-auto" id="faqAccordion">
+        <div class="card bg-white rounded-lg border border-gray-200 overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full text-left px-6 py-4 flex items-center justify-between font-medium hover:bg-gray-50 transition">
+            What is a Privacy Policy?
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-4 text-sm text-gray-600">A Privacy Policy is a legal document that explains how your website collects, uses, stores, and shares visitors' personal data. It is legally required in many jurisdictions under GDPR, CCPA, and other privacy laws.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg border border-gray-200 overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full text-left px-6 py-4 flex items-center justify-between font-medium hover:bg-gray-50 transition">
+            Is this generator free?
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-4 text-sm text-gray-600">Yes! Our Privacy Policy Generator is completely free forever. No signup required, no hidden fees, no watermarks on your generated documents.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg border border-gray-200 overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full text-left px-6 py-4 flex items-center justify-between font-medium hover:bg-gray-50 transition">
+            Do I need a Privacy Policy for my website?
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-4 text-sm text-gray-600">If your website collects any personal information from users (names, emails, IP addresses, cookies), then yes, most privacy laws require a Privacy Policy. Failure to comply can result in significant fines.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg border border-gray-200 overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full text-left px-6 py-4 flex items-center justify-between font-medium hover:bg-gray-50 transition">
+            Can I customize the generated document?
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-4 text-sm text-gray-600">Absolutely. You can copy the generated HTML, paste it into your own editor, and customize it to fit your specific business needs. We provide a solid foundation that you can adapt.</p>
+          </div>
+        </div>
+        <div class="card bg-white rounded-lg border border-gray-200 overflow-hidden">
+          <button onclick="toggleAccordion(this)" class="w-full text-left px-6 py-4 flex items-center justify-between font-medium hover:bg-gray-50 transition">
+            Are the documents legally binding?
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-4 text-sm text-gray-600">The generated templates are designed to comply with major privacy regulations. However, for specific legal advice tailored to your situation, we recommend consulting a qualified attorney.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Sharing -->
+    <section class="py-8 text-center">
+      <h2 class="text-xl font-semibold mb-4">Share This Tool</h2>
+      <div class="flex items-center justify-center gap-3">
+        <a href="#" onclick="shareSocial('twitter')" class="bg-gray-100 rounded-lg px-4 py-2 flex items-center gap-2 hover:bg-gray-200 transition text-sm">
+          <i data-lucide="share-2" class="w-4 h-4"></i> Twitter / X
+        </a>
+        <a href="#" onclick="shareSocial('facebook')" class="bg-gray-100 rounded-lg px-4 py-2 flex items-center gap-2 hover:bg-gray-200 transition text-sm">
+          <i data-lucide="share-2" class="w-4 h-4"></i> Facebook
+        </a>
+        <a href="#" onclick="shareSocial('discord')" class="bg-gray-100 rounded-lg px-4 py-2 flex items-center gap-2 hover:bg-gray-200 transition text-sm">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Discord
+        </a>
+        <button onclick="copyLink()" class="bg-gray-100 rounded-lg px-4 py-2 flex items-center gap-2 hover:bg-gray-200 transition text-sm">
+          <i data-lucide="link" class="w-4 h-4"></i> Copy Link
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-12">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+          <span class="text-white font-semibold">Privacy Policy Generator</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="./privacy.html" class="hover:text-white transition text-sm">Privacy Policy</a>
+          <a href="./terms.html" class="hover:text-white transition text-sm">Terms of Service</a>
+          <a href="./contact.html" class="hover:text-white transition text-sm">Contact</a>
+        </div>
+        <p class="text-xs">&copy; 2025 Privacy Policy Generator. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Privacy Policy & Terms & Conditions Generator",
+        "url": "https://privacy-policy-generator-tool.com",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online tool to generate compliant Privacy Policy, Terms & Conditions, Cookie Policy, Refund Policy, and Disclaimer documents."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a Privacy Policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Privacy Policy is a legal document that explains how your website collects, uses, stores, and shares visitors' personal data. It is legally required in many jurisdictions under GDPR, CCPA, and other privacy laws."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this generator free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Our Privacy Policy Generator is completely free forever. No signup required, no hidden fees, no watermarks on your generated documents."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a Privacy Policy for my website?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If your website collects any personal information from users (names, emails, IP addresses, cookies), then yes, most privacy laws require a Privacy Policy. Failure to comply can result in significant fines."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I customize the generated document?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutely. You can copy the generated HTML, paste it into your own editor, and customize it to fit your specific business needs. We provide a solid foundation that you can adapt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the documents legally binding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The generated templates are designed to comply with major privacy regulations. However, for specific legal advice tailored to your situation, we recommend consulting a qualified attorney."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    window.lucide && lucide.createIcons();
+
+    let selectedType = '';
+    let currentStep = 1;
+
+    // Dark mode
+    const htmlEl = document.documentElement;
+    function initDark() {
+      if (localStorage.getItem('dark') === 'true') {
+        htmlEl.classList.add('dark');
+        document.getElementById('darkIcon').setAttribute('data-lucide', 'sun');
+        window.lucide && lucide.createIcons();
+      }
+    }
+    initDark();
+
+    function toggleDark() {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('dark', isDark);
+      document.getElementById('darkIcon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      window.lucide && lucide.createIcons();
+    }
+
+    // Wizard navigation
+    function goToStep(step) {
+      document.getElementById('step' + currentStep).classList.add('hidden');
+      document.getElementById('step' + step).classList.remove('hidden');
+
+      // Update indicators
+      for (let i = 1; i <= 3; i++) {
+        const ind = document.getElementById('step' + i + 'Ind');
+        if (!ind) continue;
+        const circle = ind.querySelector('span:first-child');
+        if (i < step) {
+          circle.className = 'w-8 h-8 rounded-full gradient-bg text-white flex items-center justify-center font-bold';
+          circle.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
+        } else if (i === step) {
+          circle.className = 'w-8 h-8 rounded-full gradient-bg text-white flex items-center justify-center font-bold';
+          circle.textContent = i;
+        } else {
+          circle.className = 'w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center font-bold';
+          circle.textContent = i;
+        }
+      }
+      window.lucide && lucide.createIcons();
+      currentStep = step;
+    }
+
+    // Document type selection
+    function selectType(el) {
+      document.querySelectorAll('.doc-type-btn').forEach(btn => {
+        btn.classList.remove('border-blue-500', 'bg-blue-50');
+        btn.classList.add('border-gray-200');
+        btn.querySelector('i').classList.remove('text-blue-500');
+        btn.querySelector('i').classList.add('text-gray-400');
+      });
+      el.classList.add('border-blue-500', 'bg-blue-50');
+      el.classList.remove('border-gray-200');
+      el.querySelector('i').classList.add('text-blue-500');
+      el.querySelector('i').classList.remove('text-gray-400');
+      selectedType = el.querySelector('p').textContent;
+      document.getElementById('btnNext1').disabled = false;
+    }
+
+    // Generate document
+    function generateDocument() {
+      const siteName = document.getElementById('siteName').value || 'MyWebsite';
+      const siteUrl = document.getElementById('siteUrl').value || 'https://www.example.com';
+      const purpose = document.getElementById('businessPurpose').value;
+      const region = document.getElementById('targetRegion').value;
+
+      goToStep(3);
+      document.getElementById('progressArea').classList.remove('hidden');
+
+      setTimeout(function() {
+        document.getElementById('progressArea').classList.add('hidden');
+        var html = buildPolicy(siteName, siteUrl, purpose, region);
+        document.getElementById('docOutput').innerHTML = html;
+        goToStep(4);
+      }, 3000);
+    }
+
+    function tryDemo() {
+      document.getElementById('siteName').value = 'TechReviewHub';
+      document.getElementById('siteUrl').value = 'https://www.techreviewhub.com';
+      document.getElementById('businessPurpose').value = 'Blog / Media';
+      document.getElementById('targetRegion').value = 'global';
+
+      // Select Privacy Policy type
+      var btns = document.querySelectorAll('.doc-type-btn');
+      if (btns[0]) selectType(btns[0]);
+
+      goToStep(1);
+      setTimeout(function() { goToStep(2); }, 100);
+      setTimeout(function() {
+        var html = buildPolicy('TechReviewHub', 'https://www.techreviewhub.com', 'Blog / Media', 'global');
+        document.getElementById('docOutput').innerHTML = html;
+        goToStep(4);
+      }, 500);
+    }
+
+    function buildPolicy(name, url, purpose, region) {
+      var today = new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'});
+      var h = '';
+      h += '<div class="space-y-6">';
+      h += '<h1 class="text-2xl font-bold">' + name + ' - Privacy Policy</h1>';
+      h += '<p class="text-sm text-gray-500">Last updated: ' + today + '</p>';
+      h += '<hr class="border-gray-200">';
+
+      h += '<h2 class="text-lg font-semibold mt-4">1. Introduction</h2>';
+      h += '<p class="text-sm text-gray-700">' + name + ' ("we," "our," or "us") operates ' + url + '. This Privacy Policy describes how we collect, use, process, and disclose your information, including personal information, in connection with your use of our website and services.</p>';
+      h += '<p class="text-sm text-gray-700">By accessing or using our website, you agree to the terms of this Privacy Policy. If you do not agree with our policies and practices, please do not use our services.</p>';
+
+      // GDPR Clauses
+      if (region === 'gdpr' || region === 'global') {
+        h += '<h2 class="text-lg font-semibold mt-6">2. GDPR - Data Processing (European Users)</h2>';
+        h += '<h3 class="text-sm font-semibold mt-2">2.1 Data Controller</h3>';
+        h += '<p class="text-sm text-gray-700">' + name + ', located at ' + url + ', is the data controller responsible for your personal data under the General Data Protection Regulation (GDPR).</p>';
+        h += '<h3 class="text-sm font-semibold mt-3">2.2 Lawful Basis for Processing</h3>';
+        h += '<ul class="list-disc list-inside text-sm text-gray-700 space-y-1">';
+        h += '<li><strong>Consent:</strong> You have given consent for us to process your personal data for specific purposes.</li>';
+        h += '<li><strong>Contractual necessity:</strong> Processing is necessary for the performance of a contract with you.</li>';
+        h += '<li><strong>Legitimate interests:</strong> Processing is necessary for our legitimate business interests.</li>';
+        h += '<li><strong>Legal obligation:</strong> Compliance with applicable legal requirements.</li>';
+        h += '</ul>';
+        h += '<h3 class="text-sm font-semibold mt-3">2.3 Your Rights as a Data Subject</h3>';
+        h += '<ul class="list-disc list-inside text-sm text-gray-700 space-y-1">';
+        h += '<li><strong>Right to access:</strong> Request copies of your personal data.</li>';
+        h += '<li><strong>Right to rectification:</strong> Request correction of inaccurate or incomplete data.</li>';
+        h += '<li><strong>Right to erasure (Right to be Forgotten):</strong> Request deletion of your personal data.</li>';
+        h += '<li><strong>Right to restrict processing:</strong> Request restriction of processing your data.</li>';
+        h += '<li><strong>Right to data portability:</strong> Request transfer of your data to another controller.</li>';
+        h += '<li><strong>Right to object:</strong> Object to processing of your personal data.</li>';
+        h += '<li><strong>Rights related to automated decision-making:</strong> Request human intervention in automated decisions.</li>';
+        h += '</ul>';
+        h += '<h3 class="text-sm font-semibold mt-3">2.4 Data Protection Officer</h3>';
+        h += '<p class="text-sm text-gray-700">If you are from the European Economic Area (EEA), you can contact our Data Protection Officer at privacy@' + name.toLowerCase().replace(/[^a-z]/g,'') + '.com regarding any data protection matters.</p>';
+      }
+
+      // CCPA Clauses
+      if (region === 'ccpa' || region === 'global') {
+        h += '<h2 class="text-lg font-semibold mt-6">3. CCPA - California Consumer Rights</h2>';
+        h += '<h3 class="text-sm font-semibold mt-2">3.1 Right to Know</h3>';
+        h += '<p class="text-sm text-gray-700">You have the right to request that we disclose what personal information we collect, use, disclose, and sell. You can submit a verifiable consumer request at no more than twice per calendar month.</p>';
+        h += '<h3 class="text-sm font-semibold mt-3">3.2 Right to Delete</h3>';
+        h += '<p class="text-sm text-gray-700">You have the right to request deletion of your personal information collected from you. Some exceptions apply, such as when data is needed to complete a transaction or for security purposes.</p>';
+        h += '<h3 class="text-sm font-semibold mt-3">3.3 Do Not Sell My Personal Information</h3>';
+        h += '<p class="text-sm text-gray-700">We respect your privacy and provide a clear option for you to opt-out of any sale of your personal information. If you wish to exercise your right under the CCPA, please contact us through our website.</p>';
+      }
+
+      // CalOPPA
+      if (region === 'caloppa' || region === 'global') {
+        h += '<h2 class="text-lg font-semibold mt-6">4. CalOPPA - Do Not Track Disclosures</h2>';
+        h += '<p class="text-sm text-gray-700">California Online Privacy Protection Act requires us to inform you about our data practices and your choices. We honor Do Not Track signals and do not track, plant cookies, or use advertising when a Do Not Track browser mechanism is in place.</p>';
+        h += '<h3 class="text-sm font-semibold mt-2">4.1 Contact Information</h3>';
+        h += '<p class="text-sm text-gray-700">If you have questions about our Do Not Track practices, please contact us.</p>';
+      }
+
+      // Data Collection Section
+      h += '<h2 class="text-lg font-semibold mt-6">5. Information We Collect</h2>';
+      h += '<h3 class="text-sm font-semibold mt-2">5.1 Information You Provide</h3>';
+      h += '<ul class="list-disc list-inside text-sm text-gray-700 space-y-1">';
+      h += '<li>Name, email address, and contact details when you sign up or contact us</li>';
+      h += '<li>Transaction and payment information when you make purchases</li>';
+      h += '<li>Communications and correspondence you send us</li>';
+      h += '<li>Account credentials and profile information</li>';
+      h += '</ul>';
+      h += '<h3 class="text-sm font-semibold mt-3">5.2 Information Collected Automatically</h3>';
+      h += '<ul class="list-disc list-inside text-sm text-gray-700 space-y-1">';
+      h += '<li>IP address and approximate geographic location</li>';
+      h += '<li>Browser type, device information, and operating system</li>';
+      h += '<li>Pages visited, time spent, and clickstream data</li>';
+      h += '<li>Cookies, web beacons, and similar tracking technologies</li>';
+      h += '</ul>';
+
+      // How We Use
+      h += '<h2 class="text-lg font-semibold mt-6">6. How We Use Your Information</h2>';
+      h += '<ul class="list-disc list-inside text-sm text-gray-700 space-y-1">';
+      h += '<li>Provide, maintain, and improve our services</li>';
+      h += '<li>Process transactions and send related information</li>';
+      h += '<li>Send promotional communications (with your consent where required)</li>';
+      h += '<li>Respond to your comments and questions</li>';
+      h += '<li>Detect, prevent, and address security issues</li>';
+      h += '<li>Comply with legal obligations</li>';
+      h += '</ul>';
+
+      // Sharing
+      h += '<h2 class="text-lg font-semibold mt-6">7. Information Sharing and Disclosure</h2>';
+      h += '<p class="text-sm text-gray-700">We do not sell your personal information. We may share your data with:</p>';
+      h += '<ul class="list-disc list-inside text-sm text-gray-700 space-y-1">';
+      h += '<li><strong>Service Providers:</strong> Trusted companies that perform services on our behalf</li>';
+      h += '<li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets</li>';
+      h += '<li><strong>Legal Requirements:</strong> When required by law or to protect our rights</li>';
+      h += '<li><strong>Affiliates:</strong> Our parent company, subsidiaries, and affiliates</li>';
+      h += '</ul>';
+
+      // Security
+      h += '<h2 class="text-lg font-semibold mt-6">8. Data Security</h2>';
+      h += '<p class="text-sm text-gray-700">We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no internet transmission is ever completely secure.</p>';
+
+      // Children
+      h += '<h2 class="text-lg font-semibold mt-6">9. Children\'s Privacy</h2>';
+      h += '<p class="text-sm text-gray-700">' + name + ' is not intended for individuals under the age of 13 (or the applicable age of consent in your jurisdiction). We do not knowingly collect personal information from children.</p>';
+
+      // Changes
+      h += '<h2 class="text-lg font-semibold mt-6">10. Changes to This Privacy Policy</h2>';
+      h += '<p class="text-sm text-gray-700">We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page with an updated revision date.</p>';
+
+      // Contact
+      h += '<h2 class="text-lg font-semibold mt-6">11. Contact Us</h2>';
+      h += '<p class="text-sm text-gray-700">If you have questions or concerns about this Privacy Policy, please contact us:</p>';
+      h += '<ul class="list-disc list-inside text-sm text-gray-700 space-y-1 mt-2">';
+      h += '<li>Website: ' + url + '</li>';
+      h += '<li>Email: privacy@' + name.toLowerCase().replace(/[^a-z]/g,'') + '.com</li>';
+      h += '</ul>';
+
+      h += '<hr class="border-gray-200 mt-6">';
+      h += '<p class="text-xs text-gray-400">By using ' + name + ', you acknowledge that you have read and understood this Privacy Policy.</p>';
+      h += '</div>';
+      return h;
+    }
+
+    // Copy and Download
+    function copyToClipboard() {
+      var text = document.getElementById('docOutput').innerText;
+      navigator.clipboard.writeText(text).then(function() {
+        alert('Document copied to clipboard!');
+      });
+    }
+
+    function downloadDoc() {
+      var content = document.getElementById('docOutput').innerHTML;
+      var fullHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Legal Document</title></head><body>' + content + '</body></html>';
+      var blob = new Blob([fullHtml], {type: 'text/html'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'privacy-policy.html';
+      a.click();
+    }
+
+    function resetWizard() {
+      goToStep(1);
+      selectedType = '';
+      document.querySelectorAll('.doc-type-btn').forEach(function(btn) {
+        btn.classList.remove('border-blue-500','bg-blue-50');
+        btn.classList.add('border-gray-200');
+        btn.querySelector('i').classList.remove('text-blue-500');
+        btn.querySelector('i').classList.add('text-gray-400');
+      });
+      document.getElementById('btnNext1').disabled = true;
+    }
+
+    // FAQ Accordion
+    function toggleAccordion(btn) {
+      var content = btn.nextElementSibling;
+      var icon = btn.querySelector('[data-lucide="chevron-down"]');
+      content.classList.toggle('open');
+      if (content.classList.contains('open')) {
+        icon.style.transform = 'rotate(180deg)';
+      } else {
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // Social sharing
+    function shareSocial(platform) {
+      var url = encodeURIComponent(window.location.href);
+      var text = encodeURIComponent('Generate compliant Privacy Policies & Terms for free!');
+      var link = '';
+      if (platform === 'twitter') link = 'https://twitter.com/intent/tweet?url=' + url + '&text=' + text;
+      if (platform === 'facebook') link = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+      if (platform === 'discord') link = 'https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&scope=bot&permissions=0&uri=' + url;
+      if (link) window.open(link, '_blank');
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href).then(function() {
+        alert('Link copied to clipboard!');
+      });
+    }
+  </script>
+<script data-lg-common>
+(function(){
+ function icons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
+ var toggle=function(){var r=document.documentElement,d=!r.classList.contains('dark');r.classList.toggle('dark',d);try{localStorage.setItem('dark',d);localStorage.setItem('theme',d?'dark':'light');}catch(e){}var ic=document.getElementById('darkIcon');if(ic)ic.setAttribute('data-lucide',d?'sun':'moon');icons();};
+ window.toggleDark=toggle;window.toggleTheme=toggle;
+ document.querySelectorAll('button[onclick*="toggleDark"],button[onclick*="toggleTheme"]').forEach(function(b){b.setAttribute('aria-label','Toggle color theme');});
+ document.querySelectorAll('nav, nav div').forEach(function(nav){var c=nav.className||'';if(c.indexOf('hidden')<0||c.indexOf('md:flex')<0||nav.dataset.lgNav)return;nav.dataset.lgNav='1';var bar=document.createElement('div');bar.className='md:hidden flex gap-5 overflow-x-auto px-4 py-2 text-sm border-t border-gray-200';bar.setAttribute('aria-label','Mobile navigation');nav.querySelectorAll('a').forEach(function(a){bar.appendChild(a.cloneNode(true));});if(bar.children.length)nav.parentNode.insertBefore(bar,nav.nextSibling);});
+ document.querySelectorAll('footer').forEach(function(f){if(f.querySelector('[data-lg-footer]'))return;var base=location.pathname.indexOf('/blog/')>=0?'../':'./';var want=[['Home',base+'index.html'],['About',base+'about.html'],['Contact',base+'contact.html'],['Privacy',base+'privacy.html'],['Terms',base+'terms.html'],['Blog',base+'blog/index.html']];var miss=want.filter(function(x){return !f.querySelector('a[href="'+x[1]+'"]');});if(!miss.length)return;var p=document.createElement('p');p.setAttribute('data-lg-footer','1');p.className='mt-2 flex flex-wrap justify-center gap-x-4';miss.forEach(function(x,i){var a=document.createElement('a');a.href=x[1];a.textContent=x[0];a.className='hover:text-blue-600';if(i)p.appendChild(document.createTextNode(' / '));p.appendChild(a);});f.appendChild(p);});
+ icons();
+})();
+</script>
+<script data-lg-overrides>
+window.lgType='privacy';
+var lgKeys={'Privacy Policy':'privacy','Terms & Conditions':'terms','Terms and Conditions':'terms','Cookie Policy':'cookie','Refund Policy':'refund','Disclaimer':'disclaimer'};
+function lgE(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function selectType(el){
+  document.querySelectorAll('.doc-type-btn').forEach(function(b){b.classList.remove('border-blue-500','bg-blue-50');b.classList.add('border-gray-200');var i=b.querySelector('i,svg');if(i){i.classList.remove('text-blue-500');i.classList.add('text-gray-400');}});
+  el.classList.add('border-blue-500','bg-blue-50');el.classList.remove('border-gray-200');
+  var i=el.querySelector('i,svg');if(i){i.classList.add('text-blue-500');i.classList.remove('text-gray-400');}
+  window.lgType=lgKeys[el.querySelector('p').textContent.trim()]||'privacy';document.getElementById('btnNext1').disabled=false;
+}
+function lgValues(){
+  var u=document.getElementById('siteUrl').value.trim()||'https://www.example.com';
+  return {type:window.lgType,name:document.getElementById('siteName').value.trim()||'MyWebsite',url:u,purpose:document.getElementById('businessPurpose').value||'website',region:document.getElementById('targetRegion').value||'global',cookies:document.getElementById('thirdPartyCookies').checked,dataTypes:Array.prototype.slice.call(document.querySelectorAll('input[name="dataTypes"]:checked')).map(function(x){return x.value;}),email:document.getElementById('contactEmail').value.trim()||('privacy@'+u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])};
+}
+function lgStandards(r){return r==='eu'?['GDPR','ePrivacy']:(r==='us'||r==='california')?['CCPA','CalOPPA']:['GDPR','CCPA','CalOPPA'];}
+function lgSec(n,title,body){return '<h2 class="text-lg font-semibold mt-6">'+n+'. '+title+'</h2><p class="text-sm text-gray-700 mt-2">'+body+'</p>';}
+function buildDocument(d){
+  var s=lgStandards(d.region),h='<h1 class="text-2xl font-bold">'+lgE(d.name)+' - '+d.type.toUpperCase()+'</h1><p class="text-sm text-gray-500">Effective date: '+new Date().toLocaleDateString()+'</p><hr class="border-gray-200 mt-4"><p class="text-xs text-gray-500 mt-3">Template draft, not legal advice. Review with a qualified professional.</p>';
+  if(d.type==='privacy'){
+    h+=lgSec(1,'Introduction',lgE(d.name)+' operates '+lgE(d.url)+' ('+lgE(d.purpose)+').');
+    h+=lgSec(2,'Information Collected',(d.dataTypes.join(', ')||'name')+', IP address and usage data.');
+    h+=lgSec(3,'Use of Information','To operate the site, respond to requests and meet legal obligations. We do not sell personal information.');
+    h+=lgSec(4,'Cookies',d.cookies?'Cookies and third-party analytics are used to understand site usage.':'Only essential cookies are used.');
+    h+=lgSec(5,'Regional Rights','Frameworks: '+s.join(', ')+'. EEA users may access, correct or request deletion. California residents may know, delete or opt out of sale.');
+    h+=lgSec(6,'Security and Contact','Reasonable safeguards are applied. Contact '+lgE(d.email)+'.');
+  }else if(d.type==='terms'){
+    h+=lgSec(1,'Acceptance','By using the site you agree to these terms.');
+    h+=lgSec(2,'Acceptable Use','Use only for lawful purposes; do not disrupt the site.');
+    h+=lgSec(3,'Intellectual Property','Content remains the property of '+lgE(d.name)+'.');
+    h+=lgSec(4,'Liability','The site is provided as is; access may be restricted where required.');
+    h+=lgSec(5,'Law and Contact','Governed by law in '+lgE(d.region)+'. Contact '+lgE(d.email)+'.');
+  }else if(d.type==='cookie'){
+    h+=lgSec(1,'What Cookies Are','Small files stored on your device for function and measurement.');
+    h+=lgSec(2,'Cookies Used',d.cookies?'Essential, analytics and preference cookies.':'Essential cookies only.');
+    h+=lgSec(3,'Managing Cookies','Block or delete cookies in your browser; features may stop working.');
+    h+=lgSec(4,'Contact','Questions: '+lgE(d.email)+'.');
+  }else if(d.type==='refund'){
+    h+=lgSec(1,'Eligibility','Contact us within 14 days of purchase with order details.');
+    h+=lgSec(2,'Process','We reply within 10 business days; approved refunds return to the original method.');
+    h+=lgSec(3,'Exceptions','Digital downloads and customised items are generally not refundable.');
+    h+=lgSec(4,'Contact',lgE(d.email)+'.');
+  }else{
+    h+=lgSec(1,'Purpose','Site content is general information, not professional advice.');
+    h+=lgSec(2,'Accuracy','We aim for accuracy but do not guarantee completeness.');
+    h+=lgSec(3,'Liability','To the extent permitted by law, '+lgE(d.name)+' is not liable for decisions made solely on site content.');
+    h+=lgSec(4,'Contact',lgE(d.email)+'.');
+  }
+  return h;
+}
+function lgCount(){var e=document.getElementById('docOutput');document.getElementById('wordCount').textContent=(e.innerText.trim().match(/\S+/g)||[]).length+' words';}
+function generateDocument(){
+  var d=lgValues();goToStep(3);document.getElementById('progressArea').classList.remove('hidden');
+  setTimeout(function(){
+    document.getElementById('progressArea').classList.add('hidden');
+    document.getElementById('docOutput').innerHTML=buildDocument(d);
+    document.getElementById('complianceBadges').textContent=d.type==='privacy'?('Covered: '+lgStandards(d.region).join(' / ')):('Document: '+d.type.toUpperCase()+' · Region: '+d.region.toUpperCase());
+    lgCount();goToStep(4);
+  },300);
+}
+function tryDemo(){document.getElementById('siteName').value='TechReviewHub';document.getElementById('siteUrl').value='https://www.techreviewhub.com';document.getElementById('businessPurpose').value='Blog / Media';document.getElementById('targetRegion').value='global';var b=document.querySelectorAll('.doc-type-btn');if(b[0])selectType(b[0]);generateDocument();}
+function lgCopy(x){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(x);return new Promise(function(r,j){var a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy')?r():j(new Error('fail'));}catch(e){j(e);}document.body.removeChild(a);});}
+function copyToClipboard(){lgCopy(document.getElementById('docOutput').innerText).then(function(){showToast('Document copied.');});}
+function downloadDoc(){var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Legal Document</title></head><body>'+document.getElementById('docOutput').innerHTML+'</body></html>';var u=URL.createObjectURL(new Blob([h],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='legal-document.html';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u);},1000);showToast('HTML downloaded.');}
+function downloadPDF(){if(!window.html2canvas||!window.jspdf){showToast('PDF tools unavailable. Use print.');return;}html2canvas(document.getElementById('docOutput'),{backgroundColor:'#fff',scale:2}).then(function(c){var pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'px',format:[800,1100]});pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',0,0,800,Math.min(1100,800*c.height/c.width));pdf.save('legal-document.pdf');}).catch(function(){showToast('PDF failed.');});}
+function resetWizard(){goToStep(1);window.lgType='';document.getElementById('btnNext1').disabled=true;document.querySelectorAll('.doc-type-btn').forEach(function(b){b.classList.remove('border-blue-500','bg-blue-50');b.classList.add('border-gray-200');var i=b.querySelector('i,svg');if(i){i.classList.remove('text-blue-500');i.classList.add('text-gray-400');}});}
+document.getElementById('docOutput').addEventListener('input',lgCount);
+</script>
+
+</body>
+</html>
